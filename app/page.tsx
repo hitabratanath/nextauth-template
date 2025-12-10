@@ -11,7 +11,7 @@ export default function Home() {
         </div>
         <form action={async () => {
           'use server';
-          await signIn('github');
+          await signIn('github', { redirectTo: '/dashboard' });
         }}>
           <button type="submit" className="px-6 py-3 bg-black text-white rounded-lg hover:bg-gray-800">
             Sign in with GitHub

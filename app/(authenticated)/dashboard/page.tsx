@@ -1,4 +1,5 @@
 import { auth } from '@/auth';
+import Image from 'next/image';
 
 export default async function Dashboard() {
   const session = await auth();
@@ -7,10 +8,12 @@ export default async function Dashboard() {
     <div className="flex min-h-screen items-center justify-center">
       <div className="text-center">
         {session?.user?.image && (
-          <img
+          <Image
             src={session.user.image}
             alt={`${session.user.name}'s profile picture`}
-            className="mx-auto mb-4 h-20 w-20 rounded-full"
+            width={80}
+            height={80}
+            className="mx-auto mb-4 rounded-full"
           />
         )}
         <h1 className="text-2xl font-bold">Welcome, {session?.user?.name}</h1>

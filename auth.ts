@@ -17,24 +17,4 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         error: '/error',
     },
     trustHost: true,
-    callbacks: {
-        authorized({ auth, request: { nextUrl } }) {
-            const isLoggedIn = !!auth?.user;
-            const pathname = nextUrl.pathname;
-
-            const publicRoutes = ['/', '/about', '/pricing'];
-
-            if (pathname === '/' && isLoggedIn) {
-                return Response.redirect(new URL('/dashboard', nextUrl));
-            }
-
-            if (publicRoutes.includes(pathname)) return true;
-
-            if (!isLoggedIn) {
-                return Response.redirect(new URL('/', nextUrl));
-            }
-
-            return true;
-        },
-    }
 });
