@@ -9,6 +9,7 @@ export default function Nav() {
           <Link href="/dashboard" className="hover:underline">Dashboard</Link>
           <Link href="/profile" className="hover:underline">Profile</Link>
           <Link href="/settings" className="hover:underline">Settings</Link>
+          <Link href="/tutorial" className="hover:underline">Tutorial</Link>
         </div>
         <form action={async () => {
           'use server';

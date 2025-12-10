@@ -11,4 +11,5 @@ export const env = {
   GITHUB_CLIENT_SECRET: getEnvVar('GITHUB_CLIENT_SECRET'),
   NEXTAUTH_SECRET: getEnvVar('NEXTAUTH_SECRET'),
   NEXTAUTH_URL: process.env.NEXTAUTH_URL || 'http://localhost:3000',
+  GEMINI_API_KEY: process.env.GEMINI_API_KEY || '',
 };
